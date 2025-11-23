@@ -1,0 +1,119 @@
+<div class="container">
+  <div class="header">
+    <h1>{{ isEditMode ? 'エンジニア編集' : 'エンジニア新規登録' }}</h1>
+  </div>
+
+  <div *ngIf="loading" class="loading">処理中...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <form [formGroup]="engineerForm" (ngSubmit)="onSubmit()" class="form-container">
+    
+    <table class="form-table" border="1">
+      <tbody>
+        
+        <!-- 名前 -->
+        <tr>
+          <th class="required">名前</th>
+          <td>
+            <input
+              type="text"
+              id="name"
+              formControlName="name"
+              [class.error-input]="hasError('name')"
+              placeholder="山田太郎"
+            >
+            <span *ngIf="hasError('name')" class="error-message">
+              {{ getErrorMessage('name') }}
+            </span>
+          </td>
+        </tr>
+
+        <!-- 部署名 -->
+        <tr>
+          <th class="required">部署名</th>
+          <td>
+            <input
+              type="text"
+              id="department"
+              formControlName="department"
+              [class.error-input]="hasError('department')"
+              placeholder="開発部"
+            >
+            <span *ngIf="hasError('department')" class="error-message">
+              {{ getErrorMessage('department') }}
+            </span>
+          </td>
+        </tr>
+
+        <!-- プロジェクト -->
+        <tr>
+          <th>プロジェクト</th>
+          <td>
+            <input
+              type="text"
+              id="project"
+              formControlName="project"
+              placeholder="待機中"
+            >
+          </td>
+        </tr>
+
+        <!-- スキルレベル -->
+        <tr>
+          <th>スキルレベル</th>
+          <td>
+            <select id="skillLevel" formControlName="skillLevel">
+              <option value="">選択してください</option>
+              <option *ngFor="let level of skillLevels" [value]="level">
+                {{ level }}
+              </option>
+            </select>
+          </td>
+        </tr>
+
+        <!-- 経験年数 -->
+        <tr>
+          <th>経験年数</th>
+          <td>
+            <input
+              type="number"
+              id="yearsOfExperience"
+              formControlName="yearsOfExperience"
+              [class.error-input]="hasError('yearsOfExperience')"
+              placeholder="5"
+              min="0"
+            >
+            <span *ngIf="hasError('yearsOfExperience')" class="error-message">
+              {{ getErrorMessage('yearsOfExperience') }}
+            </span>
+          </td>
+        </tr>
+
+        <!-- 備考 -->
+        <tr>
+          <th>備考</th>
+          <td>
+            <textarea
+              id="note"
+              formControlName="note"
+              rows="5"
+              placeholder="特記事項があれば記入してください"
+            ></textarea>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+
+    <!-- ボタン -->
+    <div class="button-group">
+      <button type="submit" [disabled]="loading" class="btn btn-primary">
+        {{ isEditMode ? '更新' : '登録' }}
+      </button>
+      <button type="button" (click)="cancel()" [disabled]="loading" class="btn btn-secondary">
+        キャンセル
+      </button>
+    </div>
+
+  </form>
+</div>

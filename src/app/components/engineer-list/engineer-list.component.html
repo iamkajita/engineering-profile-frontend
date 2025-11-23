@@ -1,0 +1,44 @@
+src/app/component/enginieer-list.component.ts					
+<div class="container">					
+	<div class="header">				
+		<h1>エンジニア一覧</h1>			
+		<a routerLink="/engineers/register" class="btn btn-primary">新規登録</a>			
+	</div>				
+					
+	<div *ngIf="loading" class="loading">読み込み中...</div>				
+	<div *ngIf="error" class="error">{{ error }}</div>				
+					
+	<table *ngIf="!loading && engineers.length > 0" class="data-table" border="1">				
+		<thead>			
+					
+			<tr>		
+				<th>ID</th>	
+				<th>名前</th>	
+				<th>部署名</th>	
+				<th>操作</th>	
+			</tr>		
+					
+					
+		</thead>			
+		<tbody>			
+			<tr *ngFor="let engineer of engineers">		
+				<td>{{ engineer.id }}</td>	
+				<td>{{ engineer.name }}</td>	
+				<td>{{ engineer.department }}</td>
+				<td class="actions">	
+					<button (click)="detailEngineer(engineer.id!)" class="btn btn-primary">詳細</button>
+					<button (click)="editEngineer(engineer.id!)" class="btn btn-primary">編集</button>
+					<button (click)="deleteEngineer(engineer.id!)" class="btn btn-sm btn-delete">削除</button>
+				</td>	
+			</tr>		
+		</tbody>			
+	</table>				
+					
+	<div *ngIf="!loading && engineers.length === 0" class="no-data">				
+		エンジニアが登録されていません			
+	</div>				
+					
+	<div class="footer">				
+		<a routerLink="/" class="btn btn-secondary">メニューに戻る</a>			
+	</div>				
+</div>					
